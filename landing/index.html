@@ -57,7 +57,7 @@
   </nav>
   <div class="nav-cta">
     <a href="https://github.com/VitaCrew/Super-Planet" class="link">GitHub</a>
-    <a href="#cta" class="btn btn-primary btn-sm magnetic">Start free</a>
+    <a href="#quick-start" class="btn btn-primary btn-sm magnetic">Start free</a>
   </div>
 </header>
 
@@ -74,7 +74,7 @@
         <li><strong>Free events</strong><span>“Tell me when sign-ups open for a free event this weekend.”</span></li>
       </ul>
       <div class="hero-ctas" data-hero-fade>
-        <a href="#cta" class="btn btn-primary btn-lg magnetic">Start free
+        <a href="#quick-start" class="btn btn-primary btn-lg magnetic">Start free
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a href="#proactive" class="btn btn-ghost btn-lg">See it in action</a>
       </div>
@@ -102,13 +102,38 @@
   </div>
 </section>
 
+<section class="quick-start solid alt" id="quick-start" aria-labelledby="quick-start-title">
+  <div class="wrap quick-start-grid">
+    <header class="quick-start-copy">
+      <span class="eyebrow">01 / Deploy Super Planet</span>
+      <h2 class="h2" id="quick-start-title">Quick <em>Start</em></h2>
+      <p class="lead">Run Super Planet locally with Docker Compose. The default stack starts the NGINX gateway, the Super Planet API, NATS JetStream, and PostgreSQL with TimescaleDB.</p>
+      <a class="client-guide" href="https://github.com/VitaCrew/Super-Planet#quick-start">Read the Quick Start on GitHub <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="quick-start-commands">
+      <div class="quick-start-command">
+        <h3 id="quick-start-clone">Clone the repository</h3>
+        <pre aria-labelledby="quick-start-clone" tabindex="0"><code>git clone https://github.com/VitaCrew/Super-Planet.git
+cd Super-Planet
+cp .env.example .env</code></pre>
+      </div>
+      <div class="quick-start-command">
+        <h3 id="quick-start-run">Start the stack</h3>
+        <p>Set distinct values for the database password and both service tokens in <code>.env</code> first.</p>
+        <pre aria-labelledby="quick-start-run" tabindex="0"><code>docker compose up --build --wait
+curl --fail http://127.0.0.1:17842/healthz</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ MORPH (pinned 3D story) ============ -->
 <div id="demo"></div>
 <section class="morph" id="platform" data-gl>
   <div class="wrap morph-inner">
     <div class="stages">
       <div class="stage stage-clients on" data-stage="0">
-        <span class="num">01 / Connect your AI</span>
+        <span class="num">02 / Connect your AI</span>
         <h3>Works with <em>your AI.</em></h3>
         <p>Connect your AI over MCP to work with authorized records. To send alerts, configure an agent or workflow that can deliver them. <a class="client-guide" href="https://github.com/VitaCrew/Super-Planet/blob/main/docs/first-record.md#authorize-one-client">MCP setup guide</a></p>
         <ul class="client-grid" aria-label="AI clients">
@@ -122,13 +147,13 @@
         <span class="client-status" role="status"></span>
       </div>
       <div class="stage stage-life" data-stage="1">
-        <span class="num">02 / Connect your life</span>
+        <span class="num">03 / Connect your life</span>
         <h3>Pick your <em>sources.</em></h3>
         <p>Choose the apps and devices you use, then decide what belongs on your timeline, from sleep and meetings to what you watched or listened to.</p>
         <button class="btn btn-primary" id="start-life-setup" type="button" aria-haspopup="dialog">Start setup <span aria-hidden="true">→</span></button>
       </div>
       <div class="stage stage-timeline" data-stage="2">
-        <span class="num">03 / Bring it together</span>
+        <span class="num">04 / Bring it together</span>
         <h3>See why it <br><em>reached out.</em></h3>
         <p>Super Planet keeps the incoming records in order so you and your AI can trace an alert back to the changes behind it.</p>
         <div class="day-example">
@@ -143,7 +168,7 @@
       </div>
     </div>
   </div>
-  <div class="rail" aria-hidden="true"><span id="railNum">01</span><span class="rail-bar"><i id="railBar"></i></span><span>03</span></div>
+  <div class="rail" aria-hidden="true"><span id="railNum">02</span><span class="rail-bar"><i id="railBar"></i></span><span>04</span></div>
 </section>
 
 <dialog class="client-dialog" id="client-setup" aria-labelledby="client-setup-title">
@@ -359,7 +384,7 @@
 
 <!-- ============ FINAL CTA ============ -->
 <section class="cta" id="cta" data-gl aria-labelledby="cta-title">
-  <div class="wrap cta-inner" id="quick-start">
+  <div class="wrap cta-inner">
     <h2 id="cta-title" data-split>Start <em>free.</em></h2>
     <div class="cta-ctas" data-reveal>
       <a class="btn btn-primary btn-lg magnetic" href="https://github.com/VitaCrew/Super-Planet#quick-start">Self-host Super Planet
@@ -390,7 +415,7 @@
       <div>
         <h3>Get started</h3>
         <ul>
-          <li><a href="#cta">Start free</a></li>
+          <li><a href="#quick-start">Start free</a></li>
           <li><a href="https://github.com/VitaCrew/Super-Planet#installation">Self-hosting guide</a></li>
           <li><a href="https://github.com/VitaCrew/Super-Planet/blob/main/docs/first-record.md">First MCP record</a></li>
           <li><a href="https://github.com/VitaCrew/Super-Planet/blob/main/docs/generic-event-ingestion.md">Connect a data source</a></li>

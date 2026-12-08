@@ -40,7 +40,7 @@
    */
   $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
     const id = a.getAttribute('href');
-    if (id.length < 2 || id === '#proactive' || id === '#cta') return;
+    if (id.length < 2 || id === '#proactive' || id === '#cta' || id === '#quick-start') return;
     const el = $(id); if (!el) return;
     e.preventDefault();
     lenis ? lenis.scrollTo(el, { offset: id === '#top' ? 0 : -20, duration: 1.6 }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
@@ -114,7 +114,7 @@
   const showStage = (i) => {
     if (i === curStage) return;
     const prev = curStage; curStage = i;
-    railNum.textContent = String(i + 1).padStart(2, '0');
+    railNum.textContent = String(i + 2).padStart(2, '0');
     stages.forEach((s, k) => {
       if (k === i) {
         s.classList.add('on');
@@ -224,7 +224,7 @@
       const sync = (tracker) => setS(key, tracker.progress);
       sync(ScrollTrigger.create({ ...options, onUpdate: sync, onRefresh: sync }));
     };
-    bindSceneProgress('hero', { trigger: '.hero', start: 'top top', endTrigger: '.morph', end: 'top top', scrub: true });
+    bindSceneProgress('hero', { trigger: '.hero', start: 'top top', endTrigger: '.quick-start', end: 'top top', scrub: true });
     bindSceneProgress('morphIn', { trigger: '.morph', start: 'top bottom', end: 'top top' });
     bindSceneProgress('cta', { trigger: '#cta', start: 'top bottom', end: 'top 15%' });
 
