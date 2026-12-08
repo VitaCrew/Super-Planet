@@ -511,7 +511,10 @@ function frame() {
   // The core recedes as the hero scrolls out, then moves into the story and final CTA.
   let tx = mob ? 0 : 2.35, ty = mob ? 1.55 : 0.05, ts = mob ? 0.78 : 1;
   tx = lerp(tx, mob ? 0 : 3.35, h); ty = lerp(ty, mob ? 2.5 : -0.35, h); ts = lerp(ts, mob ? 0.5 : 0.66, h);
-  tx = lerp(tx, mob ? 0 : 2.4, mi); ty = lerp(ty, mob ? 1.85 : 0, mi); ts = lerp(ts, mob ? lerp(0.5, 0.59, aiStageWeight) : 0.95, mi);
+  const halfViewWidth = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect;
+  tx = lerp(tx, mob ? 0 : Math.min(2.4, halfViewWidth * 0.46), mi);
+  ty = lerp(ty, mob ? 1.85 : 0, mi);
+  ts = lerp(ts, mob ? lerp(0.5, 0.59, aiStageWeight) : Math.min(0.95, halfViewWidth * 0.20), mi);
   const timelineMix = ease(clamp01(cur.morph - 1)) * mi;
   tx += timelineMix * (mob ? 0 : -0.58); ty += timelineMix * (mob ? 0.35 : 0.10); ts *= 1 - timelineMix * (mob ? 0.10 : 0.09);
   tx = lerp(tx, 0, c); ty = lerp(ty, mob ? -2.75 : -3.05, c); ts = lerp(ts, mob ? 1.05 : 1.5, c);
