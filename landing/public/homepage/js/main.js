@@ -225,6 +225,7 @@
       sync(ScrollTrigger.create({ ...options, onUpdate: sync, onRefresh: sync }));
     };
     bindSceneProgress('hero', { trigger: '.hero', start: 'top top', endTrigger: '.quick-start', end: 'top top', scrub: true });
+    bindSceneProgress('deployIn', { trigger: '#quick-start', start: 'top bottom', end: 'top 30%' });
     bindSceneProgress('morphIn', { trigger: '.morph', start: 'top bottom', end: 'top top' });
     bindSceneProgress('cta', { trigger: '#cta', start: 'top bottom', end: 'top 15%' });
 

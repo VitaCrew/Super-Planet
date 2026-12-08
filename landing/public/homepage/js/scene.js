@@ -177,6 +177,7 @@ const glassMat = new THREE.ShaderMaterial({
     uLogoSpacing: { value: 1 },
     uLogoPhase: { value: 0 },
     uLogoReveal: { value: 0 },
+    uRingReveal: { value: 1 },
   },
   vertexShader: /* glsl */`
     varying vec3 vN; varying vec3 vV;
@@ -193,6 +194,7 @@ const glassMat = new THREE.ShaderMaterial({
     uniform float uLogoSpacing;
     uniform float uLogoPhase;
     uniform float uLogoReveal;
+    uniform float uRingReveal;
     varying vec3 vN; varying vec3 vV;
     varying vec2 vTubePosition;
     void main(){
@@ -214,7 +216,7 @@ const glassMat = new THREE.ShaderMaterial({
       }
       vec3 col = mix(sheen, vec3(.23, .22, .21) * rim, clearSurface)
         + highlights * (1. - clearSurface) + vec3(.035, .03, .03);
-      gl_FragColor = vec4(col, 1.);
+      gl_FragColor = vec4(col, uRingReveal);
     }`,
 });
 const glassRing = new THREE.Mesh(new THREE.TorusGeometry(1.95, 0.2, 32, 160), glassMat);
@@ -222,16 +224,21 @@ glassRing.rotation.set(1.15, 0.25, 0);
 coreGroup.add(glassRing);
 const { sources: sourceTube, clients: clientTube } = attachTubeModels(glassRing, document.querySelectorAll('.stage-clients .client-card'));
 const heroSection = document.querySelector('.hero');
-const storySection = document.querySelector(reduce ? '.stage-clients' : '.morph');
+const deploySection = document.querySelector('#quick-start');
+const staticStory = reduce || !(window.gsap && window.ScrollTrigger && window.SplitText && window.Lenis);
+const storySection = document.querySelector(staticStory ? '.stage-clients' : '.morph');
 let heroInView = false;
+let deployInView = false;
 let storyInView = false;
 const tubeObserver = new IntersectionObserver((entries) => {
   for (const entry of entries) {
     if (entry.target === heroSection) heroInView = entry.intersectionRatio >= 0.12;
+    else if (entry.target === deploySection) deployInView = entry.intersectionRatio >= 0.12;
     else storyInView = entry.intersectionRatio >= 0.55;
   }
 }, { threshold: [0.12, 0.55] });
 tubeObserver.observe(heroSection);
+if (staticStory) tubeObserver.observe(deploySection);
 tubeObserver.observe(storySection);
 
 // Thin chrome orbits: concentric orbital guide paths for kinetic satellites
@@ -428,6 +435,7 @@ composer.addPass(new OutputPass());
 const S = {
   hero: 0,      // 0 -> 1 as hero scrolls away
   morph: 0,     // 0..2 pinned section stages
+  deployIn: 0,  // 0..1 entering Quick Start
   morphIn: 0,   // 0..1 entering pinned section
   cta: 0,       // 0..1 final CTA arrival
   intro: reduce ? 1 : 0,
@@ -490,15 +498,20 @@ function frame() {
    */
   // --- target pose from scroll ---
   const h = ease(clamp01(S.hero));
-  const storyProgress = reduce ? Number(storyInView) : Math.max(S.morphIn, Number(storyInView && S.morph >= 0.5));
-  const mi = ease(clamp01(storyProgress));
+  const deployProgress = staticStory ? Number(deployInView) : S.deployIn;
+  const storyProgress = staticStory ? Number(storyInView) : Math.max(S.morphIn, Number(storyInView && S.morph >= 0.5));
+  const mi = ease(clamp01(Math.max(deployProgress, storyProgress)));
   const c = ease(clamp01(S.cta));
   const intro = ease(clamp01(S.intro));
+  const ringArrival = THREE.MathUtils.smoothstep(storyProgress, 0.68, 0.96);
+  const aiStageWeight = 1 - THREE.MathUtils.smoothstep(S.morph, 0.39, 0.5);
+  const deployOnly = deployProgress * (1 - ringArrival) * (1 - c);
 
-  // The core recedes as the hero scrolls out, then moves into the pinned story and final CTA.
+  // Quick Start and Connect your AI share the same planet pose.
+  // The core recedes as the hero scrolls out, then moves into the story and final CTA.
   let tx = mob ? 0 : 2.35, ty = mob ? 1.55 : 0.05, ts = mob ? 0.78 : 1;
   tx = lerp(tx, mob ? 0 : 3.35, h); ty = lerp(ty, mob ? 2.5 : -0.35, h); ts = lerp(ts, mob ? 0.5 : 0.66, h);
-  tx = lerp(tx, mob ? 0 : 2.4, mi); ty = lerp(ty, mob ? 1.85 : 0, mi); ts = lerp(ts, mob ? 0.5 : 0.95, mi);
+  tx = lerp(tx, mob ? 0 : 2.4, mi); ty = lerp(ty, mob ? 1.85 : 0, mi); ts = lerp(ts, mob ? lerp(0.5, 0.59, aiStageWeight) : 0.95, mi);
   const timelineMix = ease(clamp01(cur.morph - 1)) * mi;
   tx += timelineMix * (mob ? 0 : -0.58); ty += timelineMix * (mob ? 0.35 : 0.10); ts *= 1 - timelineMix * (mob ? 0.10 : 0.09);
   tx = lerp(tx, 0, c); ty = lerp(ty, mob ? -2.75 : -3.05, c); ts = lerp(ts, mob ? 1.05 : 1.5, c);
@@ -521,8 +534,13 @@ function frame() {
   // rotation: idle spin + mouse parallax + scroll twist
   coreGroup.rotation.y = t * 0.18 + mouse.sx * 0.35 + h * 1.4;
   coreGroup.rotation.x = mouse.sy * 0.25 + Math.sin(t * 0.3) * 0.08;
+  const ringReveal = 1 - deployOnly;
+  glassRing.visible = ringReveal > 0.01;
+  glassRing.scale.setScalar(lerp(0.81, 1, ringReveal));
   glassRing.rotation.z = t * 0.12;
   glassMat.uniforms.uTime.value = t;
+  glassMat.uniforms.uRingReveal.value = ringReveal;
+  orbitA.visible = orbitB.visible = deployProgress < 0.25 || c > 0.2;
   orbitA.rotation.z = t * 0.5; orbitB.rotation.z = -t * 0.36;
   beadA.position.set(2.55, 0, 0); beadB.position.set(2.9, 0, 0);
   points.rotation.y = mouse.sx * 0.12;
@@ -539,15 +557,16 @@ function frame() {
   pUniforms.uTime.value = t;
   pUniforms.uMorph.value = m;
   pUniforms.uSwirl.value = 1 + h * 2;
-  pUniforms.uAlpha.value = intro * lerp(1, 1.25, mi);
+  const aiOrbit = ringArrival * aiStageWeight;
+  pUniforms.uAlpha.value = intro * lerp(1, 1.25, mi) * ringReveal * lerp(1, 0.60, aiOrbit);
 
   camera.position.x = mouse.sx * 0.25;
   camera.position.y = -mouse.sy * 0.18;
   camera.lookAt(0, 0, 0);
 
-  const sourceScale = heroInView ? 1 - THREE.MathUtils.smoothstep(S.hero, 0.38, 0.65) : 0;
-  const clientScale = storyInView && clientTube.mounts.length
-    ? THREE.MathUtils.smoothstep(storyProgress, 0.56, 0.94) * (1 - THREE.MathUtils.smoothstep(S.morph, 0.39, 0.5))
+  const sourceScale = heroInView ? (1 - deployProgress) * (1 - THREE.MathUtils.smoothstep(S.hero, 0.38, 0.65)) : 0;
+  const clientScale = clientTube.mounts.length
+    ? THREE.MathUtils.smoothstep(storyProgress, 0.86, 1) * aiStageWeight
     : 0;
   const tubeModels = clientScale > 0.01 ? clientTube : sourceTube;
   const modelScale = tubeModels === clientTube ? clientScale : sourceScale;
