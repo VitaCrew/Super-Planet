@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="landing/public/homepage/assets/super-planet-logo.png" width="120" height="120" alt="Super Planet logo">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="landing/public/homepage/assets/super-planet-obsidian.svg">
+  <img src="docs/assets/super-planet-obsidian-light.svg" width="120" height="120" alt="Super Planet logo">
+</picture>
 
 # Super Planet
 
