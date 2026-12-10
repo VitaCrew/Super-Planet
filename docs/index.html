@@ -52,8 +52,8 @@
     .menu-link { display: flex; align-items: center; gap: 9px; padding: 6px 10px; font-size: 13px; font-weight: 550; border-radius: 6px; min-height: 33px; }
     .menu-link svg { width: 16px; height: 16px; flex: none; color: var(--muted); }
     .menu-link:hover { background: #1a1e27; }
-    .menu-link[aria-current='page'] { background: var(--accent-tint); color: var(--accent-ink); font-weight: 740; }
-    .menu-link[aria-current='page'] svg { color: var(--accent-ink); }
+    .menu-link[aria-current] { background: var(--accent-tint); color: var(--accent-ink); font-weight: 740; }
+    .menu-link[aria-current] svg { color: var(--accent-ink); }
     .mobile-picker { display: none; }
     main { width: min(100%, 1376px); padding: 39px clamp(26px, 4vw, 66px) 46px; margin: 0 auto; min-width: 0; }
     .page-head { margin-bottom: 24px; }
@@ -98,6 +98,8 @@
     .example-link:hover { background: #1a1e27; }
     .example-link:nth-child(3n) { border-right: 0; }
     .example-link:nth-last-child(-n+3) { border-bottom: 0; }
+    .integration-steps { margin: 0; padding: 18px 24px 18px 42px; overflow-wrap: anywhere; }
+    .integration-steps li + li { margin-top: 12px; }
     .example-link strong { display: block; font-size: 14px; line-height: 1.4; }
     .example-link small { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
     .plot { overflow: auto; background: radial-gradient(circle, #2b2f38 0.8px, transparent 1px) 0 0 / 19px 19px var(--diagram); scrollbar-color: #747e91 #12151c; }
@@ -902,23 +904,69 @@
         </section>`;
     }
 
-    function integration() {
-      const links = [
-        ['AI clients', 'Connect over MCP and read back your first record.', 'docs/first-record.md'],
-        ['Devices and gateways', 'Register a source and send events or samples over HTTP.', 'docs/generic-event-ingestion.md#connect-a-device-or-gateway'],
-        ['Apps and scheduled collectors', 'Authorize upstream access and connect a background runtime.', 'docs/generic-event-ingestion.md#connect-a-background-runtime'],
-        ['File imports and brokers', 'Normalize source records or forward messages through an external adapter.', 'docs/integrations.md']
-      ];
+    const integrationTopics = {
+      'integration-ai': {
+        title: 'AI clients',
+        summary: 'Connect over MCP and read back your first record.',
+        steps: [
+          'Link the user’s OIDC identity. Grant the client consent and domain access for `records.read` and `records.write`.',
+          'Configure the MCP client to connect to your server’s `/mcp` endpoint over HTTPS and complete authorization.',
+          'Call `list_data_types` to find a record type and `describe_data_type` to check its schema. Use `register_record_type` if you need a new type.',
+          'Call `write_data_record` with a synthetic entry that matches the schema. Save the returned record ID.',
+          'Call `get_data_records` with the same domain, type, and record ID. Check the timestamp and payload.'
+        ]
+      },
+      'integration-devices': {
+        title: 'Devices and gateways',
+        summary: 'Register a source and send events or samples over HTTP.',
+        steps: [
+          'Register an event kind or sample series for the device’s data. Limit the source’s allowlist to the types it sends.',
+          'Call `register_data_source` from an MCP client with domain write access. To hand off setup, use `begin_data_connection` in `external` mode and exchange the claim code at `POST /ingest/v1/connections/claim` with `{"mode":"external"}`.',
+          'Send an event to `POST /ingest/v1/events` or samples to `POST /ingest/v1/series`. Use the source token as the bearer and keep the same idempotency keys when retrying.',
+          'Read back the event with `get_data_events` or the samples with `get_data_series` from an authorized MCP client. For a queued event, check again after processing.'
+        ]
+      },
+      'integration-collectors': {
+        title: 'Apps and scheduled collectors',
+        summary: 'Authorize upstream access and connect a background runtime.',
+        steps: [
+          'Authorize the collector with the upstream provider. Normalize its output to a registered type in Super Planet.',
+          'Call `begin_data_connection` with the intended domain, source ID, type allowlist, and `managed` mode. Exchange the claim code at `POST /ingest/v1/connections/claim` with `{"mode":"managed"}` to get the source token.',
+          'Write records with `POST /ingest/v1/connections/records/write`. Reconcile the source’s own records at `POST /ingest/v1/connections/records/query` with a `payload_contains.provenance` filter.',
+          'Read the record back through MCP. On an upstream update, reuse the source record identity and send the current record revision as `expected_revision`. Verify that the update creates a revision and a retry creates no duplicate.'
+        ]
+      },
+      'integration-imports': {
+        title: 'File imports and brokers',
+        summary: 'Normalize file data or forward messages through an external adapter.',
+        steps: [
+          'Parse the export or broker message in the external client. Use records for correctable entries, events for immutable occurrences, and series for timestamped measurements.',
+          'For revisioned records, submit `write_data_record` using a stable `source_identity` and `request_key`. For broker events and samples, register a source and use its token at `/ingest/v1/events` or `/ingest/v1/series`.',
+          'Read back a known input. Check the source identity, timestamp, and values, then retry the same input and confirm it produces no duplicate.'
+        ]
+      }
+    };
+
+    function integration(topic) {
+      if (topic) {
+        return `<header class="page-head">
+            <p class="breadcrumb"><a href="#integration">Integration</a><span aria-hidden="true">/</span><span>${topic.title}</span></p>
+            <h1>${topic.title}</h1><p>${topic.summary}</p>
+          </header>
+          <section class="panel">
+            <div class="panel-head"><h2>Setup and verification</h2></div>
+            <ol class="integration-steps">${topic.steps.map(step => `<li>${formatNote(step)}</li>`).join('')}</ol>
+          </section>`;
+      }
       return `<header class="page-head">
           <p class="breadcrumb"><a href="#overview">Overview</a><span aria-hidden="true">/</span><span>Integration</span></p>
           <h1>Integration</h1>
-          <p>Choose how to connect and verify your first record, event, or sample.</p>
+          <p>Start your server and check <code>/healthz</code>. Choose what to connect and verify your first record, event, or sample.</p>
         </header>
         <section class="examples" aria-label="Connection options">
-          <div class="example-grid">${links.map(([title, text, path]) => `<a class="example-link" href="https://github.com/VitaCrew/Super-Planet/blob/main/${path}">
-            <span><strong>${title}</strong><small>${text}</small></span>${icon('arrow')}
+          <div class="example-grid">${Object.entries(integrationTopics).map(([id, { title, summary }]) => `<a class="example-link" href="#${id}">
+            <span><strong>${title}</strong><small>${summary}</small></span>${icon('arrow')}
           </a>`).join('')}</div>
-          <p><a href="https://github.com/VitaCrew/Super-Planet/blob/main/docs/integrations.md">Read the full Integration guide</a></p>
         </section>`;
     }
 
@@ -986,14 +1034,16 @@
 
     function render({ moveFocus = false } = {}) {
       const route = location.hash.slice(1);
-      const id = route === 'integration' || Object.hasOwn(views, route) ? route : 'overview';
+      const topic = Object.hasOwn(integrationTopics, route) ? integrationTopics[route] : null;
+      const id = route === 'integration' || topic || Object.hasOwn(views, route) ? route : 'overview';
       const isOverview = id === 'overview';
-      const isIntegration = id === 'integration';
-      document.title = `Super Planet · ${isOverview ? 'System architecture' : isIntegration ? 'Integration' : views[id].title}`;
-      main.innerHTML = isOverview ? overview() : isIntegration ? integration() : detail(id);
+      const isIntegration = id === 'integration' || Boolean(topic);
+      document.title = `Super Planet · ${isOverview ? 'System architecture' : isIntegration ? (topic?.title ?? 'Integration') : views[id].title}`;
+      main.innerHTML = isOverview ? overview() : isIntegration ? integration(topic) : detail(id);
       if (isOverview) connectLayerHighlights();
       for (const link of menu.querySelectorAll('a')) {
         if (link.hash === `#${id}`) link.setAttribute('aria-current', 'page');
+        else if (topic && link.hash === '#integration') link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       }
       picker.value = id;
@@ -1004,7 +1054,8 @@
     }
 
     menu.innerHTML = menuLink('overview', 'Overview', 'overview') + menuGroup('System', systemIds) + menuLink('integration', 'Integration', 'arrow');
-    picker.innerHTML = '<option value="overview">Overview</option>' + pickerGroup('System', systemIds) + '<option value="integration">Integration</option>';
+    picker.innerHTML = '<option value="overview">Overview</option>' + pickerGroup('System', systemIds) + '<optgroup label="Integration"><option value="integration">Integration overview</option>' +
+      Object.entries(integrationTopics).map(([id, { title }]) => `<option value="${id}">${title}</option>`).join('') + '</optgroup>';
     picker.addEventListener('change', event => { location.hash = event.target.value; });
     main.addEventListener('click', event => {
       const button = event.target.closest('.plot-tools button');
