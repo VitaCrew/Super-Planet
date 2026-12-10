@@ -125,75 +125,25 @@
     });
   };
 
-  const clientUrl = $('#client-setup-url');
-  const copyStatus = $('.client-copy-status');
-  const clientLinks = $$('[data-client-setup]');
-  const clientLaunch = {
-    Claude(endpoint) {
-      const params = new URLSearchParams({ modal: 'add-custom-connector', connectorName: 'Super Planet', connectorUrl: endpoint });
-      return `https://claude.ai/customize/connectors?${params}`;
-    },
-    Cursor(endpoint) {
-      const bytes = new TextEncoder().encode(JSON.stringify({ url: endpoint }));
-      const config = btoa(String.fromCharCode(...bytes));
-      const params = new URLSearchParams({ name: 'super-planet', config });
-      return `https://cursor.com/install-mcp?${params}`;
-    },
-    'Grok Bot'(endpoint) {
-      const params = new URLSearchParams({
-        text: `Help me add Super Planet as a custom MCP connector using Remote HTTPS. Server URL: ${endpoint}`,
-      });
-      return `grokbot://app/v1/prompt?${params}`;
-    },
-  };
-
-  function readClientUrl() {
-    const value = clientUrl.value.trim();
-    const url = URL.canParse(value) ? new URL(value) : null;
-    return url?.protocol === 'https:' && !url.port && !url.username && !url.password && !url.search && !url.hash
-      ? url.href : null;
-  }
-
-  function reportMissingUrl() {
-    clientUrl.setCustomValidity('Enter your public HTTPS MCP URL without credentials or query parameters.');
-    clientUrl.focus();
-    clientUrl.reportValidity();
-  }
-
-  clientUrl.addEventListener('input', () => {
-    clientUrl.setCustomValidity('');
-    copyStatus.textContent = '';
-    const endpoint = readClientUrl();
-    for (const link of clientLinks) {
-      const launch = clientLaunch[link.dataset.clientSetup];
-      if (launch) link.href = endpoint ? launch(endpoint) : link.dataset.setupFallback;
-    }
+  const cursorDialog = $('#cursor-connect');
+  const cursorUrl = $('#cursor-server-url');
+  $('#connect-cursor').addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !cursorDialog.showModal) return;
+    event.preventDefault();
+    cursorDialog.showModal();
   });
-
-  for (const link of clientLinks) {
-    if (!clientLaunch[link.dataset.clientSetup]) continue;
-    link.dataset.setupFallback = link.href;
-    link.addEventListener('click', (event) => {
-      if (readClientUrl()) return;
-      event.preventDefault();
-      reportMissingUrl();
-    });
-  }
-
-  $('#client-copy-url').addEventListener('click', async () => {
-    const endpoint = readClientUrl();
-    if (!endpoint) {
-      reportMissingUrl();
+  cursorUrl.addEventListener('input', () => cursorUrl.setCustomValidity(''));
+  $('#cursor-connect-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const value = cursorUrl.value.trim();
+    const url = URL.canParse(value) ? new URL(value) : null;
+    if (url?.protocol !== 'https:' || url.port || url.username || url.password || url.search || url.hash) {
+      cursorUrl.setCustomValidity('Enter a public HTTPS address without credentials, a custom port, query parameters, or a fragment.');
+      cursorUrl.reportValidity();
       return;
     }
-    try {
-      await navigator.clipboard.writeText(endpoint);
-      copyStatus.textContent = 'MCP URL copied.';
-    } catch {
-      clientUrl.focus();
-      clientUrl.select();
-      copyStatus.textContent = 'Copy the selected URL.';
-    }
+    const params = new URLSearchParams({ name: 'super-planet', config: btoa(JSON.stringify({ url: url.href })) });
+    window.location.assign('https://cursor.com/install-mcp?' + params);
   });
 
   /* =================== MOTION =================== */
