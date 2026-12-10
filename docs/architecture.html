@@ -1011,8 +1011,8 @@
       return `<a class="menu-link" href="#${id}">${icon(symbol)}${label}</a>`;
     }
 
-    function menuGroup(label, ids) {
-      return `<section class="menu-group"><h2>${label}</h2>${ids.map(id => menuLink(id, views[id].short, views[id].type)).join('')}</section>`;
+    function menuGroup(label, links) {
+      return `<section class="menu-group"><h2>${label}</h2>${links.join('')}</section>`;
     }
 
     function pickerGroup(label, ids) {
@@ -1043,7 +1043,6 @@
       if (isOverview) connectLayerHighlights();
       for (const link of menu.querySelectorAll('a')) {
         if (link.hash === `#${id}`) link.setAttribute('aria-current', 'page');
-        else if (topic && link.hash === '#integration') link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       }
       picker.value = id;
@@ -1053,9 +1052,12 @@
       }
     }
 
-    menu.innerHTML = menuLink('overview', 'Overview', 'overview') + menuGroup('System', systemIds) + menuLink('integration', 'Integration', 'arrow');
+    const integrationEntries = Object.entries(integrationTopics);
+    menu.innerHTML = menuLink('overview', 'Overview', 'overview') +
+      menuGroup('System', systemIds.map(id => menuLink(id, views[id].short, views[id].type))) +
+      menuGroup('Integration', integrationEntries.map(([id, { title }]) => menuLink(id, title, 'arrow')));
     picker.innerHTML = '<option value="overview">Overview</option>' + pickerGroup('System', systemIds) + '<optgroup label="Integration"><option value="integration">Integration overview</option>' +
-      Object.entries(integrationTopics).map(([id, { title }]) => `<option value="${id}">${title}</option>`).join('') + '</optgroup>';
+      integrationEntries.map(([id, { title }]) => `<option value="${id}">${title}</option>`).join('') + '</optgroup>';
     picker.addEventListener('change', event => { location.hash = event.target.value; });
     main.addEventListener('click', event => {
       const button = event.target.closest('.plot-tools button');
