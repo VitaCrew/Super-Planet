@@ -125,61 +125,78 @@
     });
   };
 
-  const exampleMcpUrl = 'https://super-planet.example.com/mcp';
   const clientSteps = {
-    Claude: 'In Customize → Connectors, add a custom web connector named Super Planet. Use your server’s public HTTPS URL and authorize the connector.',
-    ChatGPT: 'In a workspace with custom MCP access, open app settings and add a custom MCP server. Use your server’s public HTTPS URL and its configured authentication.',
-    Cursor: 'Add a server named super-planet under mcpServers in your .cursor/mcp.json. Use your HTTPS endpoint as the url, then authorize it in Cursor.',
-    'Grok Bot': 'Add a custom connector to Grok Bot using your server’s HTTPS endpoint and Streamable HTTP. Select the authentication configured for your Super Planet deployment.',
-  };
-  const promptGuides = {
-    Hermes: 'https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp',
-    OpenClaw: 'https://docs.openclaw.ai/tools/mcp',
+    Claude: 'In Customize → Connectors, add a custom web connector named Super Planet and sign in.',
+    ChatGPT: 'Open Plugins in a workspace with custom MCP access. Add a custom MCP server named Super Planet and configure authentication.',
+    Cursor: 'Add super-planet to mcpServers in your Cursor MCP configuration with the server URL. Then authorize it in Cursor.',
+    'Grok Bot': 'Use the Grok Bot guide to add a custom connector with your Super Planet URL and configure authentication.',
+    Hermes: 'Use hermes mcp add to register super-planet with your server URL. Follow the Hermes guide to authorize it and reload MCP.',
+    OpenClaw: 'In Settings → MCP Servers, add super-planet with your server URL. Use the OpenClaw guide to sign in and test the connection.',
   };
   const clientDialog = $('#client-setup');
+  const clientUrl = $('#client-setup-url');
   const clientPrompt = $('#client-setup-prompt');
-
-  function openClientDialog(name, instructions, docs, prompt = '') {
-    $('#client-setup-title').textContent = `Connect ${name} to Super Planet`;
-    $('#client-setup-instructions').textContent = instructions;
-    const snippet = $('#client-setup-code');
-    snippet.hidden = Boolean(prompt);
-    $('code', snippet).textContent = prompt ? '' : exampleMcpUrl;
-    clientPrompt.hidden = !prompt;
-    clientPrompt.value = prompt;
-    $('#client-setup-docs').href = docs;
-    clientDialog.showModal();
-    if (prompt) {
-      clientPrompt.focus();
-      clientPrompt.select();
-    }
-  }
+  const copyStatus = $('#client-copy-status');
+  const clientDocs = $('#client-setup-docs');
+  let selectedClient;
 
   $$('[data-client-setup]').forEach((link) => {
     link.addEventListener('click', (event) => {
       if (!clientDialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      const name = link.dataset.clientSetup;
-      openClientDialog(name, `${clientSteps[name]} Replace the example host with your own.`, link.href);
+      selectedClient = link.dataset.clientSetup;
+      $('#client-setup-title').textContent = `Connect ${selectedClient} to Super Planet`;
+      $('#client-setup-instructions').textContent = clientSteps[selectedClient];
+      clientDocs.href = link.href;
+      clientUrl.setCustomValidity('');
+      clientPrompt.hidden = true;
+      clientPrompt.value = '';
+      copyStatus.hidden = true;
+      clientDialog.showModal();
     });
   });
 
-  $$('[data-client-copy]').forEach((button) => {
-    let resetLabel;
-    button.addEventListener('click', async () => {
-      const name = button.dataset.clientCopy;
-      const prompt = `Help me connect ${name} to my Super Planet server over MCP. Ask for my HTTPS /mcp endpoint, then guide me through adding a server named super-planet with Streamable HTTP and my deployment’s configured authentication. Follow ${promptGuides[name]}. After I authorize the client, verify the connection by listing the available MCP tools and show me how to ask “How was my day?” with read-only access.`;
-      try {
-        await navigator.clipboard.writeText(prompt);
-        $('.client-status').textContent = `${name} setup prompt copied.`;
-        button.textContent = 'Copied';
-        clearTimeout(resetLabel);
-        resetLabel = setTimeout(() => { button.textContent = 'Copy prompt'; }, 1800);
-      } catch {
-        openClientDialog(name, 'Copy this prompt and paste it into your agent.', promptGuides[name], prompt);
-      }
-    });
+  clientUrl.addEventListener('input', () => {
+    clientUrl.setCustomValidity('');
+    clientPrompt.hidden = true;
+    copyStatus.hidden = true;
   });
+
+  async function copyClientValue(copyPrompt) {
+    const value = clientUrl.value.trim();
+    const url = URL.canParse(value) ? new URL(value) : null;
+    if (!url || url.protocol !== 'https:' || url.username || url.password) {
+      clientUrl.setCustomValidity('Enter your server’s HTTPS MCP URL without credentials.');
+      clientUrl.reportValidity();
+      return;
+    }
+
+    const client = selectedClient;
+    const text = copyPrompt
+      ? `Help me connect ${client} to my Super Planet server at ${url.href}. Use Streamable HTTP and my deployment’s configured authentication. Follow ${clientDocs.href}. After I authorize the connection, help me read one sample record through MCP and confirm its record ID.`
+      : url.href;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (!clientDialog.open || client !== selectedClient) return;
+      clientPrompt.hidden = true;
+      copyStatus.textContent = copyPrompt ? 'Setup prompt copied.' : 'MCP URL copied.';
+    } catch {
+      if (!clientDialog.open || client !== selectedClient) return;
+      if (copyPrompt) {
+        clientPrompt.value = text;
+        clientPrompt.hidden = false;
+        clientPrompt.select();
+      } else {
+        clientPrompt.hidden = true;
+        clientUrl.select();
+      }
+      copyStatus.textContent = 'Copy the selected text.';
+    }
+    copyStatus.hidden = false;
+  }
+
+  $('#client-copy-url').addEventListener('click', () => copyClientValue(false));
+  $('#client-copy-prompt').addEventListener('click', () => copyClientValue(true));
 
   /* =================== MOTION =================== */
   const init = () => {
