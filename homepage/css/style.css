@@ -155,7 +155,7 @@ section{position:relative}
 .logos p{text-align:center;padding-inline:var(--gutter);font-size:13px;color:var(--fg-60);margin:8px 0 28px}
 .logos p a{color:var(--fg-80);text-decoration:underline;text-underline-offset:3px}
 .logos p a:hover{color:var(--fg)}
-.marquee{--logo-size:clamp(64px,7vw,88px);--logo-gap:clamp(30px,4.5vw,66px);overflow-x:auto;scrollbar-width:thin}
+.marquee{--logo-size:clamp(48px,5vw,60px);--logo-gap:clamp(30px,4.5vw,66px);overflow-x:auto;scrollbar-width:thin}
 .marquee-track{display:flex;width:max-content}
 .marquee-set{display:flex;align-items:center;gap:var(--logo-gap);flex:none;margin:0;padding:4px var(--gutter) 10px;list-style:none}
 .marquee-set[aria-hidden="true"]{display:none}
