@@ -8,7 +8,7 @@
 <meta name="site-kind" content="software">
 <link rel="canonical" href="https://vitacrew.github.io/Super-Planet/">
 <title>Super Planet · Your AI acts before you ask.</title>
-<meta name="description" content="Connect a source, set a rule, and get an alert when something matches. Super Planet is open source and runs on your own server.">
+<meta name="description" content="Give your AI a timeline of your life. It can create rules from your records and act as things change. Super Planet is open source and runs on your own server.">
 <meta name="theme-color" content="#07080b">
 <!-- Open Graph social graph metadata: enriches link previews across messaging apps and social platforms -->
 <meta property="og:title" content="Super Planet · Your AI acts before you ask.">
@@ -18,8 +18,8 @@
 <meta property="og:image:alt" content="Super Planet. Your AI acts before you ask.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://vitacrew.github.io/Super-Planet/homepage/assets/first-alert-share.png">
-<meta name="twitter:description" content="Connect a source, set a rule, and get an alert when something matches.">
-<meta property="og:description" content="Connect a source, set a rule, and get an alert when something matches. Super Planet is open source and runs on your own server.">
+<meta name="twitter:description" content="Give your AI a timeline of your life. It can create rules from your records and act as things change.">
+<meta property="og:description" content="Give your AI a timeline of your life. It can create rules from your records and act as things change. Super Planet is open source and runs on your own server.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/Super-Planet/homepage/assets/super-planet-obsidian-favicon.ico">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/Super-Planet/homepage/assets/super-planet-obsidian-favicon.svg">
@@ -27,8 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/Super-Planet/homepage/css/style.css?v=3">
-<link rel="stylesheet" href="/Super-Planet/homepage/css/tower-features.css">
+<link rel="stylesheet" href="/Super-Planet/homepage/css/style.css?v=4">
+<link rel="stylesheet" href="/Super-Planet/homepage/css/tower-features.css?v=2">
 <link rel="stylesheet" href="/Super-Planet/homepage/css/landing-actions.css">
 <script>document.documentElement.classList.add('js')</script>
 <!-- ES Module Import Map: resolves bare specifiers for Three.js and addons directly in native browser runtimes -->
@@ -71,10 +71,9 @@
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <h1 class="display">Your AI acts <br><em>before you ask.</em></h1>
-      <p class="lead" data-hero-fade>Tell your AI what to watch for. When something matches, it lets you know.</p>
-      <ul class="hero-examples" aria-label="What your AI can watch for" data-hero-fade>
-        <li><strong>Secondhand finds</strong><span>“Tell me when a used bike is listed for $150 or less.”</span></li>
-        <li><strong>Free events</strong><span>“Tell me when sign-ups open for a free event this weekend.”</span></li>
+      <p class="lead" data-hero-fade>Your apps and devices give your AI a timeline of your life. It can use those records to create its own rules and change course when new information comes in.</p>
+      <ul class="hero-examples" aria-label="Example outcome" data-hero-fade>
+        <li><strong>Your day changed.</strong><span>So did your AI’s next move.</span></li>
       </ul>
       <div class="hero-ctas" data-hero-fade>
         <a href="#quick-start" class="btn btn-primary btn-lg magnetic">Start free
@@ -138,7 +137,7 @@ curl --fail http://127.0.0.1:17842/healthz</code></pre>
       <div class="stage stage-clients on" data-stage="0">
         <span class="num">02 / Connect your AI</span>
         <h3>Works with <em>your AI.</em></h3>
-        <p>Connect your AI over MCP to work with authorized records. To send alerts, configure an agent or workflow that can deliver them. <a class="client-guide" href="https://github.com/VitaCrew/Super-Planet/blob/main/docs/first-record.md#authorize-one-client">MCP setup guide</a></p>
+        <p>Give the AI you already use access to your timeline over MCP. It can pair what it remembers about you with the records you choose to share. <a class="client-guide" href="https://github.com/VitaCrew/Super-Planet/blob/main/docs/first-record.md#authorize-one-client">MCP setup guide</a></p>
         <ul class="client-grid" aria-label="AI clients">
           <li class="client-card"><img src="/Super-Planet/homepage/assets/ai-clients/claude.svg" alt="" width="24" height="24"><b>Claude</b><a class="client-action" data-client-setup="Claude" aria-label="Set up Claude" aria-haspopup="dialog" href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Set up <span aria-hidden="true">↗</span></a></li>
           <li class="client-card"><img src="/Super-Planet/homepage/assets/ai-clients/chatgpt.webp" alt="" width="24" height="24" data-tube-backdrop="light"><b>ChatGPT</b><a class="client-action" data-client-setup="ChatGPT" aria-label="Set up ChatGPT" aria-haspopup="dialog" href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">Set up <span aria-hidden="true">↗</span></a></li>
@@ -152,20 +151,20 @@ curl --fail http://127.0.0.1:17842/healthz</code></pre>
       <div class="stage stage-life" data-stage="1">
         <span class="num">03 / Connect your life</span>
         <h3>Pick your <em>sources.</em></h3>
-        <p>Choose the apps and devices you use, then decide what belongs on your timeline, from sleep and meetings to what you watched or listened to.</p>
+        <p>Choose which apps and devices feed your timeline. Calendar changes, new messages, and activity records can give your AI fresh information as your day unfolds.</p>
         <button class="btn btn-primary" id="start-life-setup" type="button" aria-haspopup="dialog">Start setup <span aria-hidden="true">→</span></button>
       </div>
       <div class="stage stage-timeline" data-stage="2">
-        <span class="num">04 / Bring it together</span>
-        <h3>See why it <br><em>reached out.</em></h3>
-        <p>Super Planet keeps the incoming records in order so you and your AI can trace an alert back to the changes behind it.</p>
+        <span class="num">04 / Let your AI take the lead</span>
+        <h3>It spots the pattern. <em>Then it acts.</em></h3>
+        <p>Your AI can pick up on your routines, write its own rules, and adjust them as your day changes.</p>
         <div class="day-example">
-          <span class="day-label" id="sample-day-label">Sample day</span>
+          <span class="day-label" id="sample-day-label">One morning with Claude</span>
           <ol class="day-timeline" aria-labelledby="sample-day-label">
-            <li><time datetime="07:15">07:15</time><img src="/Super-Planet/homepage/assets/data-sources/samsung-health.png" alt="" width="22" height="22"><span><b>Galaxy Watch sleep summary</b><small>Samsung Health</small></span></li>
-            <li><time datetime="09:30">09:30</time><img src="/Super-Planet/homepage/assets/orbit/google-calendar.png" alt="" width="22" height="22"><span><b>Team sync</b><small>Google Calendar</small></span></li>
-            <li><time datetime="18:10">18:10</time><img src="/Super-Planet/homepage/assets/orbit/smartthings.png" alt="" width="22" height="22"><span><b>Living room lights turned on</b><small>SmartThings</small></span></li>
-            <li><time datetime="20:45">20:45</time><img src="/Super-Planet/homepage/assets/orbit/spotify.jpeg" alt="" width="22" height="22"><span><b>Evening playlist</b><small>Spotify</small></span></li>
+            <li><time datetime="08:00">08:00</time><img src="/Super-Planet/homepage/assets/ai-clients/claude.svg" alt="" width="22" height="22"><span><b>Morning brief delivered</b><small>Claude</small></span></li>
+            <li><time datetime="08:10">08:10</time><img src="/Super-Planet/homepage/assets/orbit/google-calendar.png" alt="" width="22" height="22"><span><b>9:00 meeting moved to 8:30</b><small>Google Calendar</small></span></li>
+            <li><time datetime="08:11">08:11</time><img src="/Super-Planet/homepage/assets/data-sources/gmail.png" alt="" width="22" height="22"><span><b>Updated agenda arrives</b><small>Gmail</small></span></li>
+            <li><time datetime="08:15">08:15</time><img src="/Super-Planet/homepage/assets/ai-clients/claude.svg" alt="" width="22" height="22"><span><b>Revised brief sent</b><small>Claude</small></span></li>
           </ol>
         </div>
       </div>
@@ -202,27 +201,27 @@ curl --fail http://127.0.0.1:17842/healthz</code></pre>
   </footer>
 </dialog>
 
-<!-- ============ PROACTIVE CHECK-IN DEMO ============ -->
+<!-- ============ MEETING BRIEF DEMO ============ -->
 <section class="proactive solid" id="proactive" aria-labelledby="proactive-title">
   <div class="wrap">
     <header class="sec-head split">
-      <h2 class="h2" id="proactive-title">An alert can use <em>more than one source.</em></h2>
-      <p class="lead">In this sample, your meeting ends and your watch shows little activity. A rule checks both signals before it queues a walk reminder.</p>
+      <h2 class="h2" id="proactive-title">Your 9 a.m. just became <em>your 8:30.</em></h2>
+      <p class="lead">In this example, Claude picks up the calendar change and the new email agenda, then sends a revised brief before the meeting.</p>
     </header>
     <div class="proactive-demo" id="proactive-demo">
       <div class="proactive-layout">
         <canvas class="proactive-routes" aria-hidden="true"></canvas>
         <article class="proactive-panel" aria-labelledby="proactive-signals">
-          <h3 id="proactive-signals">Timeline inputs</h3>
+          <h3 id="proactive-signals">Timeline updates</h3>
           <div class="proactive-signal" data-demo-calendar>
             <div class="proactive-source"><img src="/Super-Planet/homepage/assets/orbit/google-calendar.png" width="22" height="22" alt=""><b>Google Calendar</b><span>Event</span></div>
-            <p data-demo-calendar-event>Waiting for the meeting to end</p>
-            <small data-demo-next-event></small>
+            <p data-demo-calendar-event>9:00 · Budget review</p>
+            <small data-demo-calendar-detail>Original start time</small>
           </div>
-          <div class="proactive-signal" data-demo-watch>
-            <div class="proactive-source"><img src="/Super-Planet/homepage/assets/data-sources/samsung-health.png" width="22" height="22" alt=""><b>Galaxy Watch</b><span>Stream</span></div>
-            <div class="proactive-samples" data-demo-samples aria-hidden="true"></div>
-            <p data-demo-watch-summary>Waiting for watch samples</p>
+          <div class="proactive-signal" data-demo-agenda>
+            <div class="proactive-source"><img src="/Super-Planet/homepage/assets/data-sources/gmail.png" width="22" height="22" alt=""><b>Gmail</b><span>Email</span></div>
+            <p data-demo-agenda-event>Waiting for the updated agenda</p>
+            <small data-demo-agenda-detail></small>
           </div>
         </article>
         <article class="proactive-panel proactive-machine" aria-labelledby="proactive-machine-title">
@@ -230,29 +229,28 @@ curl --fail http://127.0.0.1:17842/healthz</code></pre>
           <div class="proactive-merge" data-demo-merge data-arrivals="0">
             <span class="proactive-junction" aria-hidden="true"></span>
             <span class="proactive-merge-lights" aria-hidden="true"><i></i><i></i></span>
-            <span data-demo-merged>0 of 2 signals received</span>
+            <span data-demo-merged>0 of 2 updates received</span>
           </div>
           <ol class="proactive-states" aria-label="State transitions">
-            <li data-demo-state="waiting">Meeting in progress</li>
-            <li data-demo-state="free">Free window</li>
-            <li data-demo-state="queued">Check-in queued</li>
+            <li data-demo-state="waiting">Watching for changes</li>
+            <li data-demo-state="rescheduled">Meeting moved earlier</li>
+            <li data-demo-state="queued">Revised brief queued</li>
           </ol>
-          <div class="proactive-rule" aria-label="Walk check-in rule">
-            <span>Walk check-in rule</span>
-            <p><b data-demo-free>—</b> free <small>Needs 20 min</small></p>
-            <p><b data-demo-steps>—</b> in the past hour <small>Under 100 steps</small></p>
-            <div data-demo-rule-result>Waiting for both signals</div>
+          <div class="proactive-rule" aria-label="Meeting prep rule">
+            <span>Claude’s rule · Brief 15 min before</span>
+            <p><b data-demo-reminder-time>08:45</b> <small data-demo-reminder-status>Scheduled</small></p>
+            <div data-demo-rule-result>Waiting for the meeting update and agenda</div>
           </div>
         </article>
-        <article class="proactive-panel proactive-phone-panel" aria-label="Claude check-in">
+        <article class="proactive-panel proactive-phone-panel" aria-label="Claude notification preview">
           <div class="proactive-phone">
             <span class="proactive-push-receiver" aria-hidden="true"></span>
             <div class="proactive-phone-screen">
               <div class="proactive-phone-status" aria-hidden="true"><i></i><i></i><i></i></div>
-              <time class="proactive-lock-clock" datetime="18:05" aria-label="Phone time 18:05">18:05</time>
+              <time class="proactive-lock-clock" datetime="08:00" data-demo-phone-time>08:00</time>
               <div class="proactive-notification" data-demo-push hidden>
                 <div class="proactive-notification-header"><img class="proactive-push-icon" src="/Super-Planet/homepage/assets/ai-clients/claude.svg" alt="" width="16" height="16"><b>Claude</b><time data-demo-notification-time></time></div>
-                <strong>Walk reminder</strong>
+                <strong data-demo-message-title></strong>
                 <p data-demo-message></p>
               </div>
             </div>
@@ -267,42 +265,35 @@ curl --fail http://127.0.0.1:17842/healthz</code></pre>
 <!-- ============ SUPER PLANET FEATURES ============ -->
 <section class="tower-features solid" id="features" aria-labelledby="tower-features-heading">
   <div class="wrap">
-    <div class="tf-intro"><h2 id="tower-features-heading">When the facts change,<br><em>your AI can change course.</em></h2><p>Correct a record, and Super Planet recalculates your progress. If the follow-up no longer applies, it can cancel the request and let the connected worker stop the run.</p></div>
-    <article class="tf-panel tf-feature" data-correction-stage="cancelled" aria-labelledby="correction-title">
+    <div class="tf-intro"><h2 id="tower-features-heading">Next time, <em>it acts sooner.</em></h2><p>In this example, Claude sees a pattern in your calendar history. When an invite moves earlier, you need time to prepare.</p></div>
+    <article class="tf-panel tf-feature" data-correction-stage="applied" aria-labelledby="correction-title">
       <header class="tf-feature-head">
-        <h3 id="correction-title">One correction, two changes</h3>
-        <span class="tf-type">Study · Weekly goal</span>
+        <h3 id="correction-title">Claude updates its meeting prep rule</h3>
+        <span class="tf-type">Example workflow</span>
       </header>
       <div class="tf-flow">
         <div class="tf-flow-record">
-          <p class="tf-label">Study record</p>
-          <p class="tf-big-change">
-            <span class="tf-previous">20<small data-correction-until="record" hidden> min</small></span>
-            <span class="tf-arrow" aria-label="corrected to" data-correction-from="record">→</span>
-            <span class="tf-current" data-correction-from="record">45<small> min</small></span>
-          </p>
-          <p class="tf-help" data-correction-until="record" hidden>Original record</p>
-          <p class="tf-help" data-correction-from="record">Record corrected</p>
+          <p class="tf-label">What Claude noticed</p>
+          <p class="tf-big-change"><span class="tf-previous">2</span><small>schedule changes</small></p>
+          <p class="tf-help"><span data-correction-until="record" hidden>Reviewing calendar history</span><span data-correction-from="record">Two meetings moved earlier after the morning brief</span></p>
         </div>
-        <div class="tf-flow-goal">
-          <p class="tf-label">Goal status</p>
+        <div class="tf-flow-rule">
+          <p class="tf-label">Meeting prep rule</p>
           <div class="tf-goal-meter">
-            <div class="tf-ring" aria-hidden="true"><span data-correction-until="goal" hidden>20</span><span data-correction-from="goal">✓</span></div>
+            <div class="tf-ring" aria-hidden="true"><span data-correction-until="rule" hidden>v1</span><span data-correction-from="rule">v2</span></div>
             <div>
-              <strong data-correction-until="goal" hidden>Goal not met</strong>
-              <strong data-correction-from="goal">Goal met</strong>
-              <p class="tf-good">30-minute target</p>
+              <strong data-correction-until="rule" hidden>15 min before</strong>
+              <strong data-correction-from="rule">As soon as it’s ready</strong>
+              <p class="tf-good" data-correction-from="rule">For meetings that move earlier</p>
             </div>
           </div>
-          <p class="tf-help" data-correction-until="goal" hidden>Based on 20 minutes of study</p>
-          <p class="tf-help" data-correction-from="goal">Recalculated from the corrected record</p>
         </div>
         <div class="tf-flow-followup">
-          <p class="tf-label">Follow-up</p>
+          <p class="tf-label">Next meeting</p>
           <div class="tf-work-status">
-            <strong data-correction-until="cancelled" hidden>Running</strong>
-            <div class="tf-older" data-correction-from="cancelled">Was running</div>
-            <div data-correction-from="cancelled"><strong>Cancelled</strong><p class="tf-confirmed">Worker confirmed</p></div>
+            <div class="tf-older">10:00 → 09:30</div>
+            <strong data-correction-until="applied" hidden>Waiting for the agenda</strong>
+            <div data-correction-from="applied"><strong>Brief sent at 09:00</strong><p class="tf-confirmed">15 min earlier than under the old rule</p></div>
           </div>
         </div>
       </div>
@@ -359,7 +350,7 @@ curl --fail http://127.0.0.1:17842/healthz</code></pre>
       </div>
       <div class="qa">
         <button type="button" aria-expanded="false" aria-controls="faq-actions">Can I ask for alerts or let my AI act?<span class="pm" aria-hidden="true"></span></button>
-        <div class="ans" id="faq-actions"><div><p>You choose what the workflow can do. Use an alert as the follow-up, or configure an authorized action. Super Planet queues the request and the connected worker carries it out.</p></div></div>
+        <div class="ans" id="faq-actions"><div><p>An authorized agent can register rules over MCP. Super Planet evaluates those rules on new records and queues follow-ups. The worker you connect carries out the action.</p></div></div>
       </div>
       <div class="qa">
         <button type="button" aria-expanded="false" aria-controls="faq-changes">What if an update is repeated or corrected?<span class="pm" aria-hidden="true"></span></button>
@@ -404,7 +395,7 @@ curl --fail http://127.0.0.1:17842/healthz</code></pre>
     <div class="foot-grid">
       <div>
         <a href="#top" class="brand"><img class="brand-mark" src="/Super-Planet/homepage/assets/super-planet-obsidian.svg" width="44" height="44" alt="">Super Planet</a>
-        <p>Open-source, self-hosted alerts for the apps, devices, and AI you use.</p>
+        <p>A self-hosted timeline for the apps, devices, and AI you use.</p>
       </div>
       <div>
         <h3>Explore</h3>
@@ -452,8 +443,8 @@ curl --fail http://127.0.0.1:17842/healthz</code></pre>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
 <script type="module" src="/Super-Planet/homepage/js/scene.js?v=4"></script>
 <script type="module" src="/Super-Planet/homepage/js/life-setup.js"></script>
-<script type="module" src="/Super-Planet/homepage/js/proactive-demo.js"></script>
-<script type="module" src="/Super-Planet/homepage/js/correction-demo.js"></script>
+<script type="module" src="/Super-Planet/homepage/js/proactive-demo.js?v=2"></script>
+<script type="module" src="/Super-Planet/homepage/js/correction-demo.js?v=2"></script>
 <script src="/Super-Planet/homepage/js/main.js?v=3"></script>
 </body>
 </html>

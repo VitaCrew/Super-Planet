@@ -61,18 +61,17 @@
   background:conic-gradient(#ad826b 66.7%,#272b31 0);
 }
 .tf-feature:is([data-correction-stage="initial"],[data-correction-stage="record"]) :is(.tf-ring span,.tf-good){color:var(--muted)}
-.tf-feature:is([data-correction-stage="initial"],[data-correction-stage="record"]) .tf-flow-goal::before,
-.tf-feature:not([data-correction-stage="cancelled"]) .tf-flow-followup::before{
+.tf-feature:is([data-correction-stage="initial"],[data-correction-stage="record"]) .tf-flow-rule::before,
+.tf-feature:not([data-correction-stage="applied"]) .tf-flow-followup::before{
   color:#9e999e;border-color:#45404a;background:#191821;
 }
 .tf-flow-followup{min-height:160px}
 @media (prefers-reduced-motion:no-preference){
   .tf-feature[data-correction-stage="record"] .tf-flow-record,
-  .tf-feature[data-correction-stage="goal"] .tf-flow-goal,
-  .tf-feature[data-correction-stage="cancelled"] .tf-flow-followup{animation:tf-correction-highlight .82s ease-out}
-  .tf-feature[data-correction-stage="record"] .tf-current,
-  .tf-feature[data-correction-stage="goal"] .tf-ring span,
-  .tf-feature[data-correction-stage="cancelled"] .tf-confirmed{animation:tf-correction-appear .45s var(--ease-out)}
+  .tf-feature[data-correction-stage="rule"] .tf-flow-rule,
+  .tf-feature[data-correction-stage="applied"] .tf-flow-followup{animation:tf-correction-highlight .82s ease-out}
+  .tf-feature[data-correction-stage="rule"] .tf-ring span,
+  .tf-feature[data-correction-stage="applied"] .tf-confirmed{animation:tf-correction-appear .45s var(--ease-out)}
 }
 @keyframes tf-correction-highlight{from{background-color:#ffa77320}to{background-color:transparent}}
 @keyframes tf-correction-appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
