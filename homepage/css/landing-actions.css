@@ -8,7 +8,6 @@
 #proactive,#cta{scroll-margin-top:92px}
 
 .logos .logo{display:flex;gap:10px;align-items:center;white-space:nowrap}
-.logos .logo img{width:30px;height:30px;object-fit:contain}
 .logos .logo span{display:grid;gap:3px;text-align:left}
 .logos .logo b{font-size:14px;font-weight:600}
 .logos .logo small{color:var(--fg-60);font-size:12px}
