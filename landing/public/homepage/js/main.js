@@ -125,78 +125,76 @@
     });
   };
 
-  const clientSteps = {
-    Claude: 'In Customize → Connectors, add a custom web connector named Super Planet and sign in.',
-    ChatGPT: 'Open Plugins in a workspace with custom MCP access. Add a custom MCP server named Super Planet and configure authentication.',
-    Cursor: 'Add super-planet to mcpServers in your Cursor MCP configuration with the server URL. Then authorize it in Cursor.',
-    'Grok Bot': 'Use the Grok Bot guide to add a custom connector with your Super Planet URL and configure authentication.',
-    Hermes: 'Use hermes mcp add to register super-planet with your server URL. Follow the Hermes guide to authorize it and reload MCP.',
-    OpenClaw: 'In Settings → MCP Servers, add super-planet with your server URL. Use the OpenClaw guide to sign in and test the connection.',
-  };
-  const clientDialog = $('#client-setup');
   const clientUrl = $('#client-setup-url');
-  const clientPrompt = $('#client-setup-prompt');
-  const copyStatus = $('#client-copy-status');
-  const clientDocs = $('#client-setup-docs');
-  let selectedClient;
+  const copyStatus = $('.client-copy-status');
+  const clientLinks = $$('[data-client-setup]');
+  const clientLaunch = {
+    Claude(endpoint) {
+      const params = new URLSearchParams({ modal: 'add-custom-connector', connectorName: 'Super Planet', connectorUrl: endpoint });
+      return `https://claude.ai/customize/connectors?${params}`;
+    },
+    Cursor(endpoint) {
+      const bytes = new TextEncoder().encode(JSON.stringify({ url: endpoint }));
+      const config = btoa(String.fromCharCode(...bytes));
+      const params = new URLSearchParams({ name: 'super-planet', config });
+      return `https://cursor.com/install-mcp?${params}`;
+    },
+    'Grok Bot'(endpoint) {
+      const params = new URLSearchParams({
+        text: `Help me add Super Planet as a custom MCP connector using Remote HTTPS. Server URL: ${endpoint}`,
+      });
+      return `grokbot://app/v1/prompt?${params}`;
+    },
+  };
 
-  $$('[data-client-setup]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      if (!clientDialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      selectedClient = link.dataset.clientSetup;
-      $('#client-setup-title').textContent = `Connect ${selectedClient} to Super Planet`;
-      $('#client-setup-instructions').textContent = clientSteps[selectedClient];
-      clientDocs.href = link.href;
-      clientUrl.setCustomValidity('');
-      clientPrompt.hidden = true;
-      clientPrompt.value = '';
-      copyStatus.hidden = true;
-      clientDialog.showModal();
-    });
-  });
+  function readClientUrl() {
+    const value = clientUrl.value.trim();
+    const url = URL.canParse(value) ? new URL(value) : null;
+    return url?.protocol === 'https:' && !url.port && !url.username && !url.password && !url.search && !url.hash
+      ? url.href : null;
+  }
+
+  function reportMissingUrl() {
+    clientUrl.setCustomValidity('Enter your public HTTPS MCP URL without credentials or query parameters.');
+    clientUrl.focus();
+    clientUrl.reportValidity();
+  }
 
   clientUrl.addEventListener('input', () => {
     clientUrl.setCustomValidity('');
-    clientPrompt.hidden = true;
-    copyStatus.hidden = true;
+    copyStatus.textContent = '';
+    const endpoint = readClientUrl();
+    for (const link of clientLinks) {
+      const launch = clientLaunch[link.dataset.clientSetup];
+      if (launch) link.href = endpoint ? launch(endpoint) : link.dataset.setupFallback;
+    }
   });
 
-  async function copyClientValue(copyPrompt) {
-    const value = clientUrl.value.trim();
-    const url = URL.canParse(value) ? new URL(value) : null;
-    if (!url || url.protocol !== 'https:' || url.username || url.password) {
-      clientUrl.setCustomValidity('Enter your server’s HTTPS MCP URL without credentials.');
-      clientUrl.reportValidity();
-      return;
-    }
-
-    const client = selectedClient;
-    const text = copyPrompt
-      ? `Help me connect ${client} to my Super Planet server at ${url.href}. Use Streamable HTTP and my deployment’s configured authentication. Follow ${clientDocs.href}. After I authorize the connection, help me read one sample record through MCP and confirm its record ID.`
-      : url.href;
-    try {
-      await navigator.clipboard.writeText(text);
-      if (!clientDialog.open || client !== selectedClient) return;
-      clientPrompt.hidden = true;
-      copyStatus.textContent = copyPrompt ? 'Setup prompt copied.' : 'MCP URL copied.';
-    } catch {
-      if (!clientDialog.open || client !== selectedClient) return;
-      if (copyPrompt) {
-        clientPrompt.value = text;
-        clientPrompt.hidden = false;
-        clientPrompt.select();
-      } else {
-        clientPrompt.hidden = true;
-        clientUrl.select();
-      }
-      copyStatus.textContent = 'Copy the selected text.';
-    }
-    copyStatus.hidden = false;
+  for (const link of clientLinks) {
+    if (!clientLaunch[link.dataset.clientSetup]) continue;
+    link.dataset.setupFallback = link.href;
+    link.addEventListener('click', (event) => {
+      if (readClientUrl()) return;
+      event.preventDefault();
+      reportMissingUrl();
+    });
   }
 
-  $('#client-copy-url').addEventListener('click', () => copyClientValue(false));
-  $('#client-copy-prompt').addEventListener('click', () => copyClientValue(true));
+  $('#client-copy-url').addEventListener('click', async () => {
+    const endpoint = readClientUrl();
+    if (!endpoint) {
+      reportMissingUrl();
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(endpoint);
+      copyStatus.textContent = 'MCP URL copied.';
+    } catch {
+      clientUrl.focus();
+      clientUrl.select();
+      copyStatus.textContent = 'Copy the selected URL.';
+    }
+  });
 
   /* =================== MOTION =================== */
   const init = () => {

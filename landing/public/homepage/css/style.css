@@ -217,16 +217,11 @@ section{position:relative}
 .client-action{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 7px;color:var(--fg-80);background:rgb(255 255 255/.055);border:1px solid var(--line);border-radius:7px;font-size:11px;white-space:nowrap;cursor:pointer}
 .client-action span{margin-left:3px;color:var(--accent-2)}
 .client-action:hover{color:var(--fg);background:rgb(255 255 255/.10);border-color:var(--line-2)}
-.client-dialog{width:min(500px,calc(100% - 28px));max-height:calc(100svh - 28px);margin:auto;padding:26px;border:1px solid var(--line-2);border-radius:var(--r-lg);background:var(--bg-2);color:var(--fg);box-shadow:0 24px 88px #0009;overflow:auto}
-.client-dialog::backdrop{background:#000a;backdrop-filter:blur(5px)}
-.client-dialog h2{padding-right:32px;font-size:26px;letter-spacing:-.035em}
-.client-dialog p{margin:12px 0;color:var(--fg-80);font-size:14px}
-.client-dialog input,.client-dialog textarea{width:100%;margin:0 0 16px;padding:11px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg-0);color:var(--fg);font:12px/1.55 var(--mono);overflow:auto}
-.client-dialog label{display:block;margin-bottom:5px;color:var(--fg-80);font-size:13px}
-.client-dialog textarea{min-height:132px;resize:vertical}
-.client-dialog-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px}
-.client-dialog-actions:last-child{margin-top:14px}
-.client-dialog .client-guide{font-size:13px}
+.client-endpoint{min-width:0;font-size:12px;color:var(--fg-80)}
+.client-endpoint label{display:block;margin-bottom:4px}
+.client-endpoint-row{display:flex;gap:6px;margin-bottom:4px}
+.client-endpoint-row input{min-width:0;width:100%;padding:5px 8px;border:1px solid var(--line-2);border-radius:7px;background:var(--bg-0);color:var(--fg);font:12px var(--mono)}
+.client-copy-status{margin-left:8px;color:var(--accent-2)}
 .client-close{position:absolute;top:15px;right:15px;width:36px;height:36px;border:1px solid var(--line-2);border-radius:9px;background:var(--bg-3);color:var(--fg);font-size:23px;cursor:pointer}
 .stage-life .btn{align-self:flex-start;gap:10px}
 .life-dialog{width:min(660px,calc(100% - 24px));height:min(680px,calc(100svh - 24px));margin:auto;padding:0;border:1px solid var(--line-2);border-radius:var(--r-lg);background:var(--bg-2);color:var(--fg);box-shadow:0 24px 88px #0009;overflow:hidden}
