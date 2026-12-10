@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/Super-Planet/homepage/css/style.css?v=6">
+<link rel="stylesheet" href="/Super-Planet/homepage/css/style.css?v=7">
 <link rel="stylesheet" href="/Super-Planet/homepage/css/tower-features.css?v=2">
 <link rel="stylesheet" href="/Super-Planet/homepage/css/landing-actions.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
@@ -153,14 +153,23 @@ curl --fail http://127.0.0.1:17842/healthz</code></pre>
       <div class="stage stage-clients on" data-stage="0">
         <span class="num">02 / Connect your AI</span>
         <h3>Works with <em>your AI.</em></h3>
-        <p>Give the AI you already use access to your timeline over MCP. It can pair what it remembers about you with the records you choose to share. <a class="client-guide" href="https://github.com/VitaCrew/Super-Planet/blob/main/docs/first-record.md#authorize-one-client">MCP setup guide</a></p>
+        <p>Connect your AI to your Super Planet timeline over MCP.</p>
+        <div class="client-endpoint">
+          <label for="client-setup-url">Your HTTPS MCP URL</label>
+          <div class="client-endpoint-row">
+            <input id="client-setup-url" type="url" inputmode="url" placeholder="https://your-server.example/mcp" required spellcheck="false" autocomplete="off">
+            <button class="client-action" id="client-copy-url" type="button">Copy URL</button>
+          </div>
+          <a class="client-guide" href="https://github.com/VitaCrew/Super-Planet/blob/main/docs/first-record.md#authorize-one-client">Set up remote access</a>
+          <span class="client-copy-status" role="status"></span>
+        </div>
         <ul class="client-grid" aria-label="AI clients">
-          <li class="client-card"><img src="/Super-Planet/homepage/assets/ai-clients/claude.svg" alt="" width="24" height="24"><b>Claude</b><a class="client-action" data-client-setup="Claude" aria-label="Connect Claude" aria-haspopup="dialog" href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Connect</a></li>
-          <li class="client-card"><img src="/Super-Planet/homepage/assets/ai-clients/chatgpt.webp" alt="" width="24" height="24" data-tube-backdrop="light"><b>ChatGPT</b><a class="client-action" data-client-setup="ChatGPT" aria-label="Connect ChatGPT" aria-haspopup="dialog" href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">Connect</a></li>
-          <li class="client-card"><img src="/Super-Planet/homepage/assets/ai-clients/cursor.svg" alt="" width="24" height="24"><b>Cursor</b><a class="client-action" data-client-setup="Cursor" aria-label="Connect Cursor" aria-haspopup="dialog" href="https://cursor.com/guides/coding-agent-mcp">Connect</a></li>
-          <li class="client-card"><img src="/Super-Planet/homepage/assets/ai-clients/grok-bot.svg" alt="" width="24" height="24" data-tube-backdrop="light"><b>Grok Bot</b><a class="client-action" data-client-setup="Grok Bot" aria-label="Connect Grok Bot" aria-haspopup="dialog" href="https://docs.grok.com/grok-bot/mcp">Connect</a></li>
-          <li class="client-card"><img src="/Super-Planet/homepage/assets/ai-clients/hermes.webp" alt="" width="24" height="24"><b>Hermes</b><a class="client-action" data-client-setup="Hermes" aria-label="Connect Hermes" aria-haspopup="dialog" href="https://hermesagent.com/docs/user-guide/features/mcp">Connect</a></li>
-          <li class="client-card"><img src="/Super-Planet/homepage/assets/ai-clients/openclaw.svg" alt="" width="24" height="24"><b>OpenClaw</b><a class="client-action" data-client-setup="OpenClaw" aria-label="Connect OpenClaw" aria-haspopup="dialog" href="https://docs.openclaw.ai/tools/mcp">Connect</a></li>
+          <li class="client-card"><img src="/Super-Planet/homepage/assets/ai-clients/claude.svg" alt="" width="24" height="24"><b>Claude</b><a class="client-action" data-client-setup="Claude" aria-label="Connect Claude" href="https://claude.ai/customize/connectors" target="_blank" rel="noreferrer noopener">Connect</a></li>
+          <li class="client-card"><img src="/Super-Planet/homepage/assets/ai-clients/chatgpt.webp" alt="" width="24" height="24" data-tube-backdrop="light"><b>ChatGPT</b><a class="client-action" data-client-setup="ChatGPT" aria-label="Connect ChatGPT" href="https://chatgpt.com/plugins" target="_blank" rel="noreferrer noopener">Connect</a></li>
+          <li class="client-card"><img src="/Super-Planet/homepage/assets/ai-clients/cursor.svg" alt="" width="24" height="24"><b>Cursor</b><a class="client-action" data-client-setup="Cursor" aria-label="Connect Cursor" href="https://cursor.com/guides/coding-agent-mcp" target="_blank" rel="noreferrer noopener">Connect</a></li>
+          <li class="client-card"><img src="/Super-Planet/homepage/assets/ai-clients/grok-bot.svg" alt="" width="24" height="24" data-tube-backdrop="light"><b>Grok Bot</b><a class="client-action" data-client-setup="Grok Bot" aria-label="Connect Grok Bot" href="https://docs.grok.com/grok-bot/computer-and-apps" rel="noreferrer noopener">Connect</a></li>
+          <li class="client-card"><img src="/Super-Planet/homepage/assets/ai-clients/hermes.webp" alt="" width="24" height="24"><b>Hermes</b><a class="client-action" data-client-setup="Hermes" aria-label="Connect Hermes" href="http://127.0.0.1:9119/mcp" target="_blank" rel="noreferrer noopener">Connect</a></li>
+          <li class="client-card"><img src="/Super-Planet/homepage/assets/ai-clients/openclaw.svg" alt="" width="24" height="24"><b>OpenClaw</b><a class="client-action" data-client-setup="OpenClaw" aria-label="Connect OpenClaw" href="http://127.0.0.1:18789/settings/mcp" target="_blank" rel="noreferrer noopener">Connect</a></li>
         </ul>
       </div>
       <div class="stage stage-life" data-stage="1">
@@ -187,24 +196,6 @@ curl --fail http://127.0.0.1:17842/healthz</code></pre>
   </div>
   <div class="rail" aria-hidden="true"><span id="railNum">02</span><span class="rail-bar"><i id="railBar"></i></span><span>04</span></div>
 </section>
-
-<dialog class="client-dialog" id="client-setup" aria-labelledby="client-setup-title" data-lenis-prevent>
-  <form method="dialog"><button class="client-close" aria-label="Close setup" autofocus>×</button></form>
-  <h2 id="client-setup-title"></h2>
-  <p id="client-setup-instructions"></p>
-  <label for="client-setup-url">Your Super Planet MCP URL</label>
-  <input id="client-setup-url" type="url" inputmode="url" placeholder="https://your-server.example/mcp" required spellcheck="false" autocomplete="off">
-  <div class="client-dialog-actions">
-    <button class="client-action" id="client-copy-url" type="button">Copy MCP URL</button>
-    <button class="client-action" id="client-copy-prompt" type="button">Copy setup prompt</button>
-  </div>
-  <p id="client-copy-status" role="status" hidden></p>
-  <textarea id="client-setup-prompt" aria-label="Connection prompt" readonly hidden></textarea>
-  <div class="client-dialog-actions">
-    <a class="client-guide" id="client-setup-docs" target="_blank" rel="noopener">Official setup guide <span aria-hidden="true">↗</span></a>
-    <a class="client-guide" href="https://github.com/VitaCrew/Super-Planet/blob/main/docs/first-record.md#authorize-one-client" target="_blank" rel="noopener">Set up remote access <span aria-hidden="true">↗</span></a>
-  </div>
-</dialog>
 
 <dialog class="life-dialog" id="life-setup" aria-labelledby="life-setup-title" data-lenis-prevent>
   <header class="life-header">
@@ -469,6 +460,6 @@ curl --fail http://127.0.0.1:17842/healthz</code></pre>
 <script type="module" src="/Super-Planet/homepage/js/life-setup.js"></script>
 <script type="module" src="/Super-Planet/homepage/js/proactive-demo.js?v=2"></script>
 <script type="module" src="/Super-Planet/homepage/js/correction-demo.js?v=2"></script>
-<script src="/Super-Planet/homepage/js/main.js?v=4"></script>
+<script src="/Super-Planet/homepage/js/main.js?v=5"></script>
 </body>
 </html>
