@@ -895,10 +895,30 @@
           </div>
           <figcaption class="panel-foot">Select a layer or topic to open its detailed diagram.</figcaption>
         </figure>
-        <section class="examples" aria-labelledby="example-heading"><h2 id="example-heading">Use cases</h2>
-          <div class="example-grid">${exampleIds.map(id => `<a href="#${id}" class="example-link">
-            <span><strong>${views[id].short}</strong><small>${views[id].example}</small></span>${icon('arrow')}
+        <section class="examples" aria-labelledby="integration-heading"><h2 id="integration-heading">Integration</h2>
+          <div class="example-grid"><a href="#integration" class="example-link">
+            <span><strong>Connect to Super Planet</strong><small>Set up AI clients, apps, devices, and external collectors.</small></span>${icon('arrow')}
+          </a></div>
+        </section>`;
+    }
+
+    function integration() {
+      const links = [
+        ['AI clients', 'Connect over MCP and read back your first record.', 'docs/first-record.md'],
+        ['Devices and gateways', 'Register a source and send events or samples over HTTP.', 'docs/generic-event-ingestion.md#connect-a-device-or-gateway'],
+        ['Apps and scheduled collectors', 'Authorize upstream access and connect a background runtime.', 'docs/generic-event-ingestion.md#connect-a-background-runtime'],
+        ['File imports and brokers', 'Normalize source records or forward messages through an external adapter.', 'docs/integrations.md']
+      ];
+      return `<header class="page-head">
+          <p class="breadcrumb"><a href="#overview">Overview</a><span aria-hidden="true">/</span><span>Integration</span></p>
+          <h1>Integration</h1>
+          <p>Choose how to connect and verify your first record, event, or sample.</p>
+        </header>
+        <section class="examples" aria-label="Connection options">
+          <div class="example-grid">${links.map(([title, text, path]) => `<a class="example-link" href="https://github.com/VitaCrew/Super-Planet/blob/main/${path}">
+            <span><strong>${title}</strong><small>${text}</small></span>${icon('arrow')}
           </a>`).join('')}</div>
+          <p><a href="https://github.com/VitaCrew/Super-Planet/blob/main/docs/integrations.md">Read the full Integration guide</a></p>
         </section>`;
     }
 
@@ -966,10 +986,11 @@
 
     function render({ moveFocus = false } = {}) {
       const route = location.hash.slice(1);
-      const id = Object.hasOwn(views, route) ? route : 'overview';
+      const id = route === 'integration' || Object.hasOwn(views, route) ? route : 'overview';
       const isOverview = id === 'overview';
-      document.title = `Super Planet · ${isOverview ? 'System architecture' : views[id].title}`;
-      main.innerHTML = isOverview ? overview() : detail(id);
+      const isIntegration = id === 'integration';
+      document.title = `Super Planet · ${isOverview ? 'System architecture' : isIntegration ? 'Integration' : views[id].title}`;
+      main.innerHTML = isOverview ? overview() : isIntegration ? integration() : detail(id);
       if (isOverview) connectLayerHighlights();
       for (const link of menu.querySelectorAll('a')) {
         if (link.hash === `#${id}`) link.setAttribute('aria-current', 'page');
@@ -982,8 +1003,8 @@
       }
     }
 
-    menu.innerHTML = menuLink('overview', 'Overview', 'overview') + menuGroup('System', systemIds) + menuGroup('Use cases', exampleIds);
-    picker.innerHTML = '<option value="overview">Overview</option>' + pickerGroup('System', systemIds) + pickerGroup('Use cases', exampleIds);
+    menu.innerHTML = menuLink('overview', 'Overview', 'overview') + menuGroup('System', systemIds) + menuLink('integration', 'Integration', 'arrow');
+    picker.innerHTML = '<option value="overview">Overview</option>' + pickerGroup('System', systemIds) + '<option value="integration">Integration</option>';
     picker.addEventListener('change', event => { location.hash = event.target.value; });
     main.addEventListener('click', event => {
       const button = event.target.closest('.plot-tools button');
