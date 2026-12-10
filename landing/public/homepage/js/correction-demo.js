@@ -1,10 +1,10 @@
 const demo = document.querySelector('[data-correction-stage]');
 
-const stages = ['initial', 'record', 'goal', 'cancelled'];
+const stages = ['initial', 'record', 'rule', 'applied'];
 const cues = [
   { stage: 'record', at: 650 },
-  { stage: 'goal', at: 1620 },
-  { stage: 'cancelled', at: 2670 },
+  { stage: 'rule', at: 1620 },
+  { stage: 'applied', at: 2670 },
 ];
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const states = [...demo.querySelectorAll('[data-correction-from], [data-correction-until]')];
@@ -21,8 +21,8 @@ function render(stage) {
     const end = correctionUntil ? stages.indexOf(correctionUntil) : stages.length;
     element.hidden = index < start || index >= end;
   }
-  announcement.textContent = stage === 'cancelled'
-    ? 'Study record corrected to 45 minutes. Goal met. The worker confirmed cancellation of the follow-up.'
+  announcement.textContent = stage === 'applied'
+    ? 'Claude updated its meeting prep rule. The next brief arrived at 09:00, 15 minutes earlier than the old rule.'
     : '';
 }
 
@@ -34,14 +34,14 @@ function clearPlayback() {
 function play() {
   clearPlayback();
   if (motion.matches) {
-    render('cancelled');
+    render('applied');
     return;
   }
   render('initial');
   timers = cues.map(({ stage, at }) => setTimeout(() => {
     if (motion.matches) {
       clearPlayback();
-      render('cancelled');
+      render('applied');
       return;
     }
     render(stage);

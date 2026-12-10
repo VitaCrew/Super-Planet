@@ -9,14 +9,14 @@
 
 ### Life goes on. Your AI can catch up
 
-Connect AI agents over MCP and send data from your own apps and devices over HTTP. Keep records, plans, and goals on a server you control.
+Super Planet is a self-hosted personal timeline for AI agents. Apps and devices send records over HTTP. Agents read them over MCP, register rules, and trigger follow-ups through a connected worker.
 
 **Made with ❤ by [VitaCrew](https://github.com/VitaCrew)**
 
 [![GitHub Pages](https://github.com/VitaCrew/Super-Planet/actions/workflows/pages/pages-build-deployment/badge.svg?branch=gh-pages)](https://github.com/VitaCrew/Super-Planet/actions/workflows/pages/pages-build-deployment)
 [![License: GPLv3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
 
-🚀 [Quick Start](#quick-start)&ensp;•&ensp;🌐 [Interactive Data Flow](https://vitacrew.github.io/Super-Planet/#demo)&ensp;•&ensp;📚 [Docs](https://vitacrew.github.io/Super-Planet/docs/)&ensp;•&ensp;🤝 [Contributing](#contributing)&ensp;•&ensp;[Glama](https://glama.ai/mcp/servers/VitaCrew/Super-Tower)
+🚀 [Quick Start](#quick-start)&ensp;•&ensp;🌐 [Claude Meeting Brief Demo](https://vitacrew.github.io/Super-Planet/#proactive)&ensp;•&ensp;📚 [Docs](https://vitacrew.github.io/Super-Planet/docs/)&ensp;•&ensp;🤝 [Contributing](#contributing)&ensp;•&ensp;[Glama](https://glama.ai/mcp/servers/VitaCrew/Super-Tower)
 
 </div>
 
@@ -45,7 +45,7 @@ curl --fail http://127.0.0.1:17842/healthz
 
 ## 💡 Getting Started
 
-Try the [first MCP record walkthrough](docs/first-record.md). It covers authorizing a client, writing a synthetic reading session, and checking that the same record comes back.
+Start with the [first MCP record walkthrough](docs/first-record.md) to authorize Claude or another client, write a sample record, and read it back.
 
 The health check confirms that the gateway is running. To work with personal records over MCP, first [configure identity, domain access, and client consent](services/watch-tower-api/openfga/README.md).
 
@@ -53,11 +53,22 @@ The health check confirms that the gateway is running. To work with personal rec
 - [Register or claim a source](docs/generic-event-ingestion.md#connect-a-device-or-gateway), then send events or samples over HTTP. For another protocol or broker, [connect an external adapter](docs/generic-event-ingestion.md#connect-an-external-adapter).
 - [Import a normalized file export](docs/generic-event-ingestion.md#submit-agent-normalized-source-records) or [set up a background collector](docs/generic-event-ingestion.md#connect-a-background-runtime).
 - [Use Timetable](GLOSSARY.md#timetable) to connect plans with actual records and track recurring goals.
-- [Define follow-up rules](docs/generic-state-machines.md) that react to new records and events.
+- [Register a state machine over MCP](docs/generic-state-machines.md#register-transitions) to evaluate events or record changes and queue follow-ups.
+
+### Try the meeting brief workflow
+
+The [Claude meeting brief demo](https://vitacrew.github.io/Super-Planet/#proactive) plays an example. An 08:10 calendar update moves a 09:00 meeting to 08:30. The revised agenda arrives at 08:11, the 08:45 reminder is dropped, and Claude’s revised brief appears at 08:15.
+
+1. Connect the [Google Calendar collector](example/google-calendar.md) or write a sample meeting through MCP. Use the same meeting identifier on its revisions and the normalized agenda record from your mail collector.
+2. Register a rule that matches a meeting update to its agenda and queues the briefing. [State machine rules](docs/generic-state-machines.md#calculate-state-from-record-changes) show how to react to a record revision. Use a registered follow-up role and a connected [workflow worker](docs/runtime.md#workflow-delivery) to schedule the alert and handle delivery and cancellation.
+3. Start with a 09:00 meeting and have the worker schedule its brief for 08:45. Change the meeting start to 08:30. Read the new revision over MCP, then check the previous follow-up and the worker’s cancellation status.
+4. Register a second rule version that requests a brief as soon as the agenda is ready when a meeting moves earlier. Submit another schedule change and compare the results.
+
+The demo illustrates the Claude phone notification and Claude’s later rule change. Live delivery and automatic rule updates depend on the agent and worker you configure.
 
 ## 🌍 Introduction
 
-Super Planet is an open-source, self-hosted tracker for the data you log with AI and the data that comes from devices, apps, and files. It gives your AI clients access to a shared timeline of records, plans, and goals through MCP.
+An agent’s own memory can hold your preferences and goals. Super Planet gives it a shared timeline of events, plans, and records from your apps and devices. Records retain their source and revision, so the agent can see what changed and act on the updated information.
 
 See how an agent can [link a completed workout to its plan](example/workout-plan-and-actual.md) or [track study time against a weekly goal](example/study-timetable.md). The [example library](example/README.md) uses fictional scenarios to show what an agent can read or write with the appropriate permissions.
 
@@ -67,7 +78,7 @@ See how an agent can [link a completed workout to its plan](example/workout-plan
 
 - **One timeline across your tools.** Read what you planned and what happened in the same view, even when different apps recorded them.
 - **Collection between conversations.** Devices and authorized collectors can keep sending data after an AI session closes.
-- **Progress you can act on.** Measure what counts toward a goal and queue a follow-up when a rule calls for one.
+- **Rules your agent can register.** Authorized clients can create versioned state machines that react to events and revisions. A corrected record can cancel a follow-up that no longer applies.
 - **Control over access and retention.** Choose which clients can use each domain and how long its data is kept.
 
 ---
@@ -102,7 +113,7 @@ See how an agent can [link a completed workout to its plan](example/workout-plan
 
 ### ⚙️ Processing & Automation
 
-- CEL state machines evaluate events and record revisions. The journal supports replay and excludes expired or erased inputs along with state that depends on them.
+- Authorized MCP clients register versioned CEL state machines that evaluate events and record revisions. The journal supports replay and excludes expired or erased inputs along with state that depends on them.
 - The record-rule queue retries transient database failures up to eight total attempts. Operators can inspect exhausted retries in processing alerts. [CEL state machines](docs/generic-state-machines.md#input-processing)
 - Matching rules and unmet closed-period goals can queue follow-ups for registered roles. External Workflow workers claim and execute them, renew their leases, and acknowledge cancellation when needed. [Workflow delivery](docs/runtime.md#workflow-delivery)
 

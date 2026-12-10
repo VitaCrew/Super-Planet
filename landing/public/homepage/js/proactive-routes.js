@@ -9,13 +9,13 @@ export function createRoutes(demo, reduceMotion) {
   const machine = layout.querySelector('.proactive-machine');
   const endPoints = {
     calendar: [layout.querySelector('[data-demo-calendar]'), merge],
-    activity: [layout.querySelector('[data-demo-watch]'), merge],
+    agenda: [layout.querySelector('[data-demo-agenda]'), merge],
     notification: [machine, layout.querySelector('.proactive-push-receiver')],
   };
   const colors = {
     calendar: styles.getPropertyValue('--calendar-signal').trim(),
-    activity: styles.getPropertyValue('--watch-signal').trim(),
-    notification: styles.getPropertyValue('--checkin-signal').trim(),
+    agenda: styles.getPropertyValue('--agenda-signal').trim(),
+    notification: styles.getPropertyValue('--brief-signal').trim(),
   };
   const completed = new Set();
   let paths = {};
@@ -48,7 +48,7 @@ export function createRoutes(demo, reduceMotion) {
       const finish = outgoing ? to : hub;
       let curve;
       if (stacked.matches) {
-        const lane = bounds.width - (name === 'activity' ? 4 : 13);
+        const lane = bounds.width - (name === 'agenda' ? 4 : 13);
         curve = [from, { x: lane, y: from.y }, { x: lane, y: to.y }, to];
       } else {
         const elbow = (from.x + to.x) / 2;
@@ -128,7 +128,7 @@ export function createRoutes(demo, reduceMotion) {
     const approach = Math.max(0, 1 - progress * 4);
     if (approach) {
       drawPulse(x - 9 * approach, y, colors.calendar, 14, 3.5);
-      drawPulse(x + 9 * approach, y, colors.activity, 14, 3.5);
+      drawPulse(x + 9 * approach, y, colors.agenda, 14, 3.5);
       return;
     }
     const expansion = (progress - 0.25) / 0.75;
