@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/homepage/css/style.css?v=7">
+<link rel="stylesheet" href="/homepage/css/style.css?v=8">
 <link rel="stylesheet" href="/homepage/css/tower-features.css?v=2">
 <link rel="stylesheet" href="/homepage/css/landing-actions.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
@@ -151,23 +151,14 @@ curl --fail http://127.0.0.1:17842/healthz</code></pre>
       <div class="stage stage-clients on" data-stage="0">
         <span class="num">02 / Connect your AI</span>
         <h3>Works with <em>your AI.</em></h3>
-        <p>Connect your AI to your Super Planet timeline over MCP.</p>
-        <div class="client-endpoint">
-          <label for="client-setup-url">Your HTTPS MCP URL</label>
-          <div class="client-endpoint-row">
-            <input id="client-setup-url" type="url" inputmode="url" placeholder="https://your-server.example/mcp" required spellcheck="false" autocomplete="off">
-            <button class="client-action" id="client-copy-url" type="button">Copy URL</button>
-          </div>
-          <a class="client-guide" href="https://github.com/VitaCrew/Super-Planet/blob/main/docs/first-record.md#authorize-one-client">Set up remote access</a>
-          <span class="client-copy-status" role="status"></span>
-        </div>
+        <p>Connect your AI to your Super Planet timeline over MCP. <a class="client-guide" href="https://github.com/VitaCrew/Super-Planet/blob/main/docs/first-record.md#authorize-one-client">Set up remote access</a>.</p>
         <ul class="client-grid" aria-label="AI clients">
-          <li class="client-card"><img src="/homepage/assets/ai-clients/claude.svg" alt="" width="24" height="24"><b>Claude</b><a class="client-action" data-client-setup="Claude" aria-label="Connect Claude" href="https://claude.ai/customize/connectors" target="_blank" rel="noreferrer noopener">Connect</a></li>
-          <li class="client-card"><img src="/homepage/assets/ai-clients/chatgpt.webp" alt="" width="24" height="24" data-tube-backdrop="light"><b>ChatGPT</b><a class="client-action" data-client-setup="ChatGPT" aria-label="Connect ChatGPT" href="https://chatgpt.com/plugins" target="_blank" rel="noreferrer noopener">Connect</a></li>
-          <li class="client-card"><img src="/homepage/assets/ai-clients/cursor.svg" alt="" width="24" height="24"><b>Cursor</b><a class="client-action" data-client-setup="Cursor" aria-label="Connect Cursor" href="https://cursor.com/guides/coding-agent-mcp" target="_blank" rel="noreferrer noopener">Connect</a></li>
-          <li class="client-card"><img src="/homepage/assets/ai-clients/grok-bot.svg" alt="" width="24" height="24" data-tube-backdrop="light"><b>Grok Bot</b><a class="client-action" data-client-setup="Grok Bot" aria-label="Connect Grok Bot" href="https://docs.grok.com/grok-bot/computer-and-apps" rel="noreferrer noopener">Connect</a></li>
-          <li class="client-card"><img src="/homepage/assets/ai-clients/hermes.webp" alt="" width="24" height="24"><b>Hermes</b><a class="client-action" data-client-setup="Hermes" aria-label="Connect Hermes" href="http://127.0.0.1:9119/mcp" target="_blank" rel="noreferrer noopener">Connect</a></li>
-          <li class="client-card"><img src="/homepage/assets/ai-clients/openclaw.svg" alt="" width="24" height="24"><b>OpenClaw</b><a class="client-action" data-client-setup="OpenClaw" aria-label="Connect OpenClaw" href="http://127.0.0.1:18789/settings/mcp" target="_blank" rel="noreferrer noopener">Connect</a></li>
+          <li class="client-card"><img src="/homepage/assets/ai-clients/claude.svg" alt="" width="24" height="24"><b>Claude</b><a class="client-action" aria-label="Connect Claude" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Super%20Planet" target="_blank" rel="noreferrer noopener">Connect</a></li>
+          <li class="client-card"><img src="/homepage/assets/ai-clients/chatgpt.webp" alt="" width="24" height="24" data-tube-backdrop="light"><b>ChatGPT</b><a class="client-action" aria-label="Connect ChatGPT" href="https://chatgpt.com/plugins" target="_blank" rel="noreferrer noopener">Connect</a></li>
+          <li class="client-card"><img src="/homepage/assets/ai-clients/cursor.svg" alt="" width="24" height="24"><b>Cursor</b><a class="client-action" id="connect-cursor" aria-label="Connect Cursor" aria-haspopup="dialog" href="https://cursor.com/guides/coding-agent-mcp" target="_blank" rel="noreferrer noopener">Connect</a></li>
+          <li class="client-card"><img src="/homepage/assets/ai-clients/grok-bot.svg" alt="" width="24" height="24" data-tube-backdrop="light"><b>Grok Bot</b><a class="client-action" aria-label="Connect Grok Bot" href="grokbot://app/v1/prompt?text=Help%20me%20add%20Super%20Planet%20as%20a%20custom%20MCP%20connector%20using%20Remote%20HTTPS.%20Ask%20me%20for%20my%20server%E2%80%99s%20MCP%20URL." rel="noreferrer noopener">Connect</a></li>
+          <li class="client-card"><img src="/homepage/assets/ai-clients/hermes.webp" alt="" width="24" height="24"><b>Hermes</b><a class="client-action" aria-label="Connect Hermes" href="http://127.0.0.1:9119/mcp" target="_blank" rel="noreferrer noopener">Connect</a></li>
+          <li class="client-card"><img src="/homepage/assets/ai-clients/openclaw.svg" alt="" width="24" height="24"><b>OpenClaw</b><a class="client-action" aria-label="Connect OpenClaw" href="http://127.0.0.1:18789/settings/mcp" target="_blank" rel="noreferrer noopener">Connect</a></li>
         </ul>
       </div>
       <div class="stage stage-life" data-stage="1">
@@ -194,6 +185,16 @@ curl --fail http://127.0.0.1:17842/healthz</code></pre>
   </div>
   <div class="rail" aria-hidden="true"><span id="railNum">02</span><span class="rail-bar"><i id="railBar"></i></span><span>04</span></div>
 </section>
+
+<dialog class="client-dialog" id="cursor-connect" aria-labelledby="cursor-connect-title" data-lenis-prevent>
+  <form method="dialog"><button class="client-close" aria-label="Close Cursor setup">&times;</button></form>
+  <h2 id="cursor-connect-title">Connect Cursor</h2>
+  <form id="cursor-connect-form">
+    <label for="cursor-server-url">Super Planet server address</label>
+    <input id="cursor-server-url" type="url" inputmode="url" required spellcheck="false" autocomplete="off" autofocus>
+    <button class="btn btn-primary" type="submit">Open Cursor</button>
+  </form>
+</dialog>
 
 <dialog class="life-dialog" id="life-setup" aria-labelledby="life-setup-title" data-lenis-prevent>
   <header class="life-header">
@@ -458,6 +459,6 @@ curl --fail http://127.0.0.1:17842/healthz</code></pre>
 <script type="module" src="/homepage/js/life-setup.js"></script>
 <script type="module" src="/homepage/js/proactive-demo.js?v=2"></script>
 <script type="module" src="/homepage/js/correction-demo.js?v=2"></script>
-<script src="/homepage/js/main.js?v=5"></script>
+<script src="/homepage/js/main.js?v=6"></script>
 </body>
 </html>
