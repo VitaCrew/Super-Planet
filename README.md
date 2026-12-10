@@ -130,6 +130,8 @@ Use the [local startup guide](docs/runtime.md#local-startup) to configure `.env`
 
 ## Documentation
 
+- [Integration guide](docs/integrations.md) for connecting AI clients, devices, apps, and external collectors.
+
 [Super Planet Docs](https://vitacrew.github.io/Super-Planet/docs/)
 
 ## Contributing
