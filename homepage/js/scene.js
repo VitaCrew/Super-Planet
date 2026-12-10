@@ -263,9 +263,11 @@ const COUNT = isMobile() ? 6000 : 11000;
 const posA = new Float32Array(COUNT * 3), posB = new Float32Array(COUNT * 3), posC = new Float32Array(COUNT * 3);
 const rnd = new Float32Array(COUNT * 4);
 const timelineWeight = new Float32Array(COUNT);
-const eventStops = Array.from(document.querySelectorAll('.day-timeline time'), (time) => {
-  const [hour, minute] = time.dateTime.split(':').map(Number);
-  return THREE.MathUtils.lerp(2.25, -2.25, (hour * 60 + minute) / 1440);
+const timelineEvents = document.querySelectorAll('.day-timeline time');
+// Space the stops by sequence, so events minutes apart still have distinct streams.
+const eventStops = Array.from(timelineEvents, (_, index) => {
+  if (timelineEvents.length === 1) return 0;
+  return THREE.MathUtils.lerp(1.15, -1.65, index / (timelineEvents.length - 1));
 });
 
 function setTimelinePoint(index) {
